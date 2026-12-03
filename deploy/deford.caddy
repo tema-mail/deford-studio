@@ -13,7 +13,14 @@ deford.ru {
 		Referrer-Policy "strict-origin-when-cross-origin"
 		-Server
 	}
-	reverse_proxy deford-site-web:8080
+	# заявки лендингов акции /promo/ -> приёмник akciya-leads (репо akciya-sayt-reklama, deploy/leads) -> бот @leads_deford_bot
+	handle /api/lead {
+		rewrite * /lead
+		reverse_proxy akciya-leads:8080
+	}
+	handle {
+		reverse_proxy deford-site-web:8080
+	}
 }
 www.deford.ru {
 	tls {

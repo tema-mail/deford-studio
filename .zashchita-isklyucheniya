@@ -1,0 +1,1 @@
+npm audit: high 0, critical 1	vite 8.3.x – уязвим только dev-сервер (npm run dev), прод – статика под nginx (deford-site-web), vite там не запускается; обновить astro+vite отдельным шагом со сверкой сборки (ТЕХДОЛГ, 20.12.2026)

@@ -6,6 +6,8 @@ interface Props {
   description?: string;
   canonical?: string;
   ogImage?: string;
+  /** закрыть страницу от поиска (статьи ленты Дзена /dzen/) */
+  noindex?: boolean;
 }
 
 const {
@@ -13,6 +15,7 @@ const {
   description = '',
   canonical = Astro.site?.href ?? 'https://deford.ru/',
   ogImage = '/img/Frame_7.png',
+  noindex = false,
 } = Astro.props;
 ---
 
@@ -25,6 +28,7 @@ const {
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
 
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />

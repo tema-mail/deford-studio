@@ -5,7 +5,7 @@ import path from 'node:path';
 
 const SITE = 'https://deford.ru';
 const DIST = 'dist';
-const CLOSED = ['admin', 'drafts', 'prototypes', 'planner'];
+const CLOSED = ['admin', 'drafts', 'prototypes', 'planner', 'dzen']; // dzen – статьи ленты Дзена, закрыты от поиска
 
 function pages(dir) {
   return readdirSync(dir, { withFileTypes: true }).flatMap((e) => {

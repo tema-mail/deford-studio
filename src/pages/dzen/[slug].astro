@@ -1,0 +1,59 @@
+---
+// Статья личного блога Артёма Галимова для ленты Дзена (/rss_dzen_artem_galimov).
+// Закрыта от поиска: noindex в Base, вне sitemap (scripts/sitemap.mjs), nginx шлёт
+// X-Robots-Tag. Оригиналом поиск должен считать статью на Дзене, а не эту.
+// Логотип ведёт на главную, внизу – путь к связи с Артёмом и подвал сайта.
+import Base from '../../layouts/Base.astro';
+import Footer from '../../components/Footer.astro';
+import { SITE, dzenPosts, type DzenPost } from '../../lib/dzen';
+
+export async function getStaticPaths() {
+  const posts = await dzenPosts();
+  return posts.map((post) => ({ params: { slug: post.slug }, props: { post } }));
+}
+
+const { post } = Astro.props as { post: DzenPost };
+const dateRu = post.date.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Novosibirsk' });
+---
+
+<Base title={post.title + ' | Артём Галимов'} description={post.description} canonical={`${SITE}/dzen/${post.slug}/`} ogImage={post.cover} noindex>
+  <header class="dz__top">
+    <a class="dz__logo" href="/">Deford</a>
+  </header>
+  <main class="dz">
+    <article class="dz__body">
+      <h1 class="dz__h1">{post.title}</h1>
+      <p class="dz__meta">{dateRu} · Артём Галимов, основатель студии Дефорд</p>
+      {/* На странице – WebP, в ленту Дзена уходит JPEG из cover */}
+      <img class="dz__cover" src={post.cover.replace(/\.(jpe?g|png)$/i, '.webp')} alt={post.coverAlt} width="1200" height="675" fetchpriority="high" />
+      <div class="dz__text" set:html={post.html} />
+      <p class="dz__cta">
+        <a class="dz__btn" href="https://t.me/Artem1Galimov">Написать Артёму в Telegram</a>
+        <a class="dz__btn dz__btn--ghost" href="/">Студия Дефорд</a>
+      </p>
+    </article>
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  .dz__top { padding: 20px 24px; background: var(--df-bg); }
+  .dz__logo { color: var(--df-white); font: 700 22px/1 var(--df-font); text-decoration: none; letter-spacing: -0.02em; }
+  .dz { background: var(--df-bg); color: var(--df-white); padding: 32px 20px 64px; }
+  .dz__body { max-width: 760px; margin: 0 auto; min-width: 0; font-family: var(--df-font); }
+  .dz__h1 { margin: 0; font-size: clamp(28px, 5vw, 44px); font-weight: 600; line-height: 1.12; letter-spacing: -0.02em; }
+  .dz__meta { margin: 14px 0 0; font-size: 15px; color: var(--df-grey); }
+  .dz__cover { display: block; width: 100%; height: auto; margin-top: 28px; border-radius: 16px; }
+  .dz__text { margin-top: 28px; }
+  .dz__text :global(h2) { margin: 40px 0 14px; font-size: clamp(22px, 3.4vw, 28px); font-weight: 600; line-height: 1.2; }
+  .dz__text :global(h3) { margin: 28px 0 10px; font-size: 20px; font-weight: 600; }
+  .dz__text :global(p), .dz__text :global(li) { font-size: 17px; line-height: 1.65; color: #e6e6e6; }
+  .dz__text :global(p) { margin: 0 0 16px; }
+  .dz__text :global(ul), .dz__text :global(ol) { margin: 0 0 16px; padding-left: 22px; }
+  .dz__text :global(li) { margin-bottom: 6px; }
+  .dz__text :global(a) { color: var(--df-blue-light); }
+  .dz__text :global(blockquote) { margin: 0 0 16px; padding-left: 16px; border-left: 3px solid var(--df-blue); }
+  .dz__cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 40px; }
+  .dz__btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border: 1px solid var(--df-blue); border-radius: 999px; background: var(--df-blue); color: #fff; font-weight: 500; text-decoration: none; }
+  .dz__btn--ghost { background: transparent; color: var(--df-white); }
+</style>
